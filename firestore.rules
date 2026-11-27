@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function approvedCashier() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/cashiers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/cashiers/$(request.auth.uid)).data.active == true;
+    }
+
+    // Each cashier can read their own approval record. Only the project owner
+    // should add or disable these records from the Firebase console.
+    match /cashiers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Approved cashiers can review completed sales and add new cash sales.
+    // Existing sales are immutable from the cashier app.
+    match /orders/{orderId} {
+      allow get, list: if approvedCashier();
+      allow create: if approvedCashier()
+        && request.resource.data.keys().hasAll([
+          'orderNumber', 'cashierUid', 'cashierEmail', 'items',
+          'total', 'cashReceived', 'changeDue', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'orderNumber', 'cashierUid', 'cashierEmail', 'items',
+          'total', 'cashReceived', 'changeDue', 'createdAt'
+        ])
+        && request.resource.data.orderNumber is string
+        && request.resource.data.cashierUid == request.auth.uid
+        && request.resource.data.cashierEmail == request.auth.token.email
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 100
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0
+        && request.resource.data.cashReceived is number
+        && request.resource.data.cashReceived >= request.resource.data.total
+        && request.resource.data.changeDue is number
+        && request.resource.data.changeDue >= 0
+        && request.resource.data.changeDue >= request.resource.data.cashReceived - request.resource.data.total - 0.01
+        && request.resource.data.changeDue <= request.resource.data.cashReceived - request.resource.data.total + 0.01
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
