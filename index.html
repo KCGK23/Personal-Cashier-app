@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111318">
+<title>The New Manzil | Cashier</title>
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1b1f27;--panel2:#242a34;--gold:#e8b84c;--muted:#aab2c0;--line:#343b48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7f9;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 20px;background:#171a21;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+h1{font-size:21px;margin:0;color:var(--gold);letter-spacing:1.5px}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.notice{margin:14px;padding:11px 13px;border:1px solid #80662d;background:#352b18;color:#f4d995;border-radius:10px;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 14px 20px;max-width:1400px;margin:auto}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:74px;background:var(--bg);z-index:1}
+.tabs button,.item button,.action{border:0;border-radius:10px;cursor:pointer;font:inherit}
+.tabs button{white-space:nowrap;padding:10px 14px;background:var(--panel2);color:#e9edf4}
+.tabs button.active{background:var(--gold);color:#171717;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;min-height:105px}
+.item strong{font-size:14px;line-height:1.3}.item span{color:var(--gold);font-weight:700;margin:7px 0 10px}
+.item button{margin-top:auto;background:#343c49;color:white;padding:8px}.item button:active{transform:scale(.98)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;height:max-content;position:sticky;top:84px}
+aside h2{font-size:18px;margin:0 0 12px;color:var(--gold)}
+.empty{color:var(--muted);font-size:14px;padding:16px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row button{background:none;border:0;color:#ff8585;font-size:18px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:800;padding:15px 0}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#101319;color:white;font:inherit}
+.change{padding:11px;margin-top:9px;border-radius:9px;background:var(--panel2);font-weight:700}
+.actions{display:flex;gap:8px;margin-top:12px}.action{flex:1;padding:11px;background:var(--gold);color:#171717;font-weight:700}.action.secondary{background:#343c49;color:white}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{position:static}.tabs{top:70px}.grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>THE NEW MANZIL</h1><p>Personal cashier reference · Order calculator</p></header>
+<div class="notice">Personal reference only. Menu entries and prices are a starting draft—check them against the current restaurant menu before relying on them.</div>
+<main>
+<section>
+<nav class="tabs" id="tabs"></nav>
+<div class="grid" id="items"></div>
+</section>
+<aside>
+<h2>Current order</h2>
+<div id="basket"><div class="empty">No items added yet.</div></div>
+<div class="total"><span>Total</span><span id="total">£0.00</span></div>
+<label for="cash">Cash received (£)</label>
+<input id="cash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+<div class="change" id="change">Change: £0.00</div>
+<div class="actions"><button class="action secondary" id="clear">Clear</button><button class="action" id="resetCash">Reset cash</button></div>
+</aside>
+</main>
+<script>
+const menu = {
+"Kebabs":[["Donner Kebab — Small",6],["Donner Kebab — Large",8.5],["Donner Kebab — King",11],["Cheesy Donner — Small",7.5],["Cheesy Donner — Large",9.5],["Cheesy Donner — King",12],["Shish Kebab — Small",6.5],["Shish Kebab — Large",9.5],["Shish Kebab — King",11.95],["Shashlik — Small",6.5],["Shashlik — Large",9.5],["Shashlik — King",12.45],["Chicken Tikka Kebab — Small",6.5],["Chicken Tikka Kebab — Large",9.5],["Chicken Tikka Kebab — King",12.45],["Manzil Special — Small",9.95],["Manzil Special — Large",10.95],["Manzil Special — King",12.95],["King Chicken Tikka Donner",12.95],["Lamb Tikka Donner",12.95],["Salad Kebab",3.5]],
+"Wraps":[["Donner Wrap",5.5],["Chicken Tikka Wrap",6],["Spicy Chicken Wrap",6],["Salad Wrap",4],["Mixed Wrap",8.5]],
+"Burgers":[["Beef Burger",4],["Beef Burger Supper",6],["Cheeseburger",4.5],["Cheeseburger Supper",6.5],["Double Cheeseburger",6.5],["Double Cheeseburger Supper",8.5],["Chicken Tikka Burger",6],["Chicken Tikka Burger Supper",7],["Mexican Chilli Burger",5.5],["Donner Burger",5],["Chicken Zinger Burger",5.5]],
+"Starters":[["Chicken Breast Pakora — Regular",7],["Chicken Breast Pakora — Large",10],["Mushroom Pakora — Regular",4.5],["Mushroom Pakora — Large",6],["Veg Pakora — Regular",6],["Veg Pakora — Large",8],["Mixed Pakora — Regular",6],["Mixed Pakora — Large",8],["Onion Rings — Regular",4.5],["Onion Rings — Large",6],["Veg Samosa",5],["Mince Samosa",5.95],["Spring Rolls",5],["Breaded Mushrooms",5.25],["Prawn Cocktail",4.95],["Chef's Platter",10.5]],
+"Breads":[["Plain Naan",3],["Garlic Naan",4],["Spicy Naan",4],["Peshwari Naan",5],["Garlic & Cheese Naan",5],["Chapati",1.5],["Tandoori Roti",3.5],["Paratha",3.5]],
+"Drinks":[["Can",1.5],["Bottle",3.5]],
+"Extras":[["2 Poppadoms",1.5],["Spiced Onions",1.5],["Mango Chutney",1.5],["Dip",0.5],["Extra Pitta",0.5]],
+"Pizzas":[["Cheese Pizza — 10 inch",6],["Cheese Pizza — 12 inch",8.5],["Cheese Pizza — 16 inch",13.5],["Cheese + 1 Veg Topping — 10 inch",7],["Cheese + 1 Veg Topping — 12 inch",8.5],["Cheese + 1 Veg Topping — 16 inch",14.5],["Cheese + 1 Meat Topping — 10 inch",8],["Cheese + 1 Meat Topping — 12 inch",10.5],["Cheese + 1 Meat Topping — 16 inch",15],["Full House / BBQ Chicken / Dynamite — 10 inch",9],["Full House / BBQ Chicken / Dynamite — 12 inch",12],["Full House / BBQ Chicken / Dynamite — 16 inch",17.5],["South Indian Garlic Chilli Chicken — 10 inch",9],["South Indian Garlic Chilli Chicken — 12 inch",12.5],["South Indian Garlic Chilli Chicken — 16 inch",18]]
+};
+let category=Object.keys(menu)[0], basket=[];
+const money=n=>"£"+n.toFixed(2);
+function renderTabs(){document.getElementById("tabs").innerHTML=Object.keys(menu).map(c=>'<button class="'+(c===category?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderTabs();renderItems()})}
+function renderItems(){document.getElementById("items").innerHTML=menu[category].map((it,i)=>'<article class="item"><strong>'+it[0]+'</strong><span>'+money(it[1])+'</span><button data-add="'+i+'">Add to order +</button></article>').join("");document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const it=menu[category][Number(b.dataset.add)];basket.push({name:it[0],price:it[1]});renderBasket()})}
+function renderBasket(){const el=document.getElementById("basket");el.innerHTML=basket.length?basket.map((it,i)=>'<div class="row"><span>'+it.name+'<br>'+money(it.price)+'</span><button aria-label="Remove '+it.name+'" data-remove="'+i+'">×</button></div>').join(""):'<div class="empty">No items added yet.</div>';document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{basket.splice(Number(b.dataset.remove),1);renderBasket()});const total=basket.reduce((s,x)=>s+x.price,0);document.getElementById("total").textContent=money(total);updateChange()}
+function updateChange(){const total=basket.reduce((s,x)=>s+x.price,0),cash=Number(document.getElementById("cash").value)||0;const diff=cash-total;document.getElementById("change").textContent=diff>=0?"Change: "+money(diff):"Still owed: "+money(-diff)}
+document.getElementById("cash").addEventListener("input",updateChange);
+document.getElementById("clear").onclick=()=>{basket=[];renderBasket()};
+document.getElementById("resetCash").onclick=()=>{document.getElementById("cash").value="";updateChange()};
+renderTabs();renderItems();renderBasket();
+</script>
+</body>
+</html>
