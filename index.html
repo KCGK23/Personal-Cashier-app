@@ -185,7 +185,28 @@ dialog[open]{animation:dialogIn .16s ease-out}
  .catalog-tools{gap:8px}
  .tabs{top:0}
 }
-</style></head>
+</style>
+<style>
+/* Six core cashier actions: clear, finger-friendly controls and clear checkout hierarchy */
+:focus-visible{outline:3px solid #e5a82f!important;outline-offset:3px}
+.tabs button{min-height:44px;padding-inline:16px}
+.item button{min-height:48px}
+.qty-controls button{width:40px;height:40px;font-size:21px}
+.quick-cash button{min-height:40px;padding-inline:13px}
+.cash-input{min-height:52px}
+.action{min-height:49px}
+.action.clear-order{background:#fff4f2;color:#a23d35;border:1px solid #f0d4d0}
+.change-box{transition:background .15s ease,color .15s ease}
+@media(max-width:800px){
+ .tabs button{min-height:46px}
+ .item button{min-height:48px}
+ .qty-controls button{width:42px;height:42px}
+ .quick-cash button{min-height:42px}
+ .cart-panel .actions{position:sticky;bottom:calc(-13px - var(--safe-bottom));padding:9px 0 calc(4px + var(--safe-bottom));background:#fff}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Sign in with an account approved for The New Manzil till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner can open this cashier.</p></form></section>
 <header class="pos-header"><div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><h1>THE NEW MANZIL</h1><p>Point of sale · Cashier</p></div></div><div class="header-right"><span class="order-badge" id="headerOrder">Order #—</span><span class="cashier-email" id="cashierEmail"></span><button class="header-action" id="viewLogs">Order log</button><button class="header-action sign-out" id="signOut">Sign out</button><span class="cash-only-badge"><i class="status-dot"></i> CASH ONLY</span></div></header>
@@ -200,10 +221,10 @@ dialog[open]{animation:dialogIn .16s ease-out}
 <div class="cart-head"><div><h2>Current order</h2><span class="order-number" id="orderNumber">Order #1001</span></div><button class="close-cart" id="closeCart">Back to menu</button></div>
 <div class="basket-list" id="basket"><div class="empty"><span class="empty-icon">＋</span>Your order is empty</div></div>
 <div class="summary-line"><span>Items</span><span id="itemCount">0</span></div>
-<div class="total"><span>Total due</span><span id="total">£0.00</span></div>
+<div class="total"><span>Subtotal</span><span id="total">£0.00</span></div>
 <div class="cash-area"><label class="cash-label" for="cash"><span>Cash received</span><span>Cash only</span></label><input class="cash-input" id="cash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="£0.00"><div class="quick-cash" id="quickCash" aria-label="Quick cash amounts"></div></div>
 <div class="change-box" id="changeBox" aria-live="polite"><span id="changeLabel">Add items to start</span><span class="change-value" id="change">£0.00</span></div>
-<div class="actions"><button class="action secondary" id="clear">Clear</button><button class="action primary" id="completeSale" disabled>Complete cash sale</button></div>
+<div class="actions"><button class="action secondary clear-order" id="clear" type="button">Clear order</button><button class="action primary" id="completeSale" disabled>Complete cash sale</button></div>
 <div class="checkout-status" id="checkoutStatus" aria-live="polite"></div>
 <p class="cash-footnote">Cash payment · Change is calculated automatically</p>
 </aside>
