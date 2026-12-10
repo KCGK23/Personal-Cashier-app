@@ -410,6 +410,39 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .log-payment-summary strong{color:#34483c;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.log-dialog{padding:0}.log-dialog .receipt{padding:16px}.log-row{padding:12px}.log-order-total{font-size:17px}.log-item{gap:8px}}
 </style>
+<style>
+/* Checkout scroll fix: use one vertical scroll area so the live order and payment
+   controls remain reachable on touch screens without nested scroll trapping. */
+@media(max-width:800px){
+  .cart-panel.open{
+    display:block;
+    max-height:calc(100dvh - env(safe-area-inset-top,0px));
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+  }
+  .cart-panel.open .basket-list{
+    max-height:none!important;
+    height:auto!important;
+    overflow:visible!important;
+    overscroll-behavior:initial;
+  }
+  .cart-panel.open .actions{
+    position:static!important;
+    bottom:auto!important;
+  }
+}
+@media (min-width:560px) and (max-width:850px) and (orientation:landscape){
+  .cart-panel .basket-list{
+    max-height:none!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  .cart-panel .actions{position:static!important;bottom:auto!important}
+}
+</style>
 </head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Cashiers need owner approval. The verified owner can also sign in to manage the till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner or the verified owner account can open this cashier.</p></form></section>
