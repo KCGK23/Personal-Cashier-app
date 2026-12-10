@@ -314,6 +314,43 @@ dialog{border:1px solid #e1e9e3}
 }
 @media(prefers-reduced-motion:reduce){.item:hover{transform:none}}
 </style>
+<style>
+/* Manzil visual refresh: warm ivory, indigo, and coral */
+:root{--pos-ink:#282544;--pos-muted:#77738a;--pos-line:#e8e2e6;--pos-bg:#f7f3ef;--pos-paper:#fffdfb;--pos-green:#6654a5;--pos-green-dark:#514184;--pos-soft:#f0ebfa;color-scheme:light}
+html{background:var(--pos-bg)}
+body.pos-shell{background:radial-gradient(ellipse at 86% 5%,#f6e6dc 0,transparent 27%),var(--pos-bg);color:var(--pos-ink)}
+.pos-header{background:rgba(255,253,251,.94);border-bottom-color:var(--pos-line);box-shadow:0 5px 24px #35284d0b;backdrop-filter:blur(14px)}
+.brand-mark{background:linear-gradient(145deg,#7362b5,#514184);border-radius:14px;box-shadow:0 6px 16px #51418430}
+.brand h1,.catalog-tools h2,.cart-head h2{color:var(--pos-ink)}
+.cash-only-badge{color:#8a4c3c;background:#fbede7;border-color:#f0d9ce}
+.status-dot{background:#dd795d}
+.tabs button.active{background:var(--pos-ink);border-color:var(--pos-ink)}
+.item{background:rgba(255,253,251,.96);border-color:#e8e2e6;border-radius:17px;box-shadow:0 5px 18px #35284d0a}
+.item:hover{border-color:#c8bde8;box-shadow:0 9px 24px #51418416;transform:translateY(-2px)}
+.item span{color:#a65543}
+.item button{background:#f0ebfa;color:#514184}
+.cart-panel{background:var(--pos-paper);border-color:#e8e2e6;box-shadow:0 12px 34px #35284d12}
+.cash-area{background:#f8f5f2;border-color:#e8e2e6}
+.cash-label span:last-child{color:#514184}
+.cash-input:focus,.search-wrap input:focus,.login-card input:focus{border-color:#7664b7;box-shadow:0 0 0 3px #7664b726}
+.change-box.ready{background:#f0ebfa;color:#514184}
+.change-box.ready .change-value{color:#514184}
+.action.primary,.mobile-cart-bar button{background:linear-gradient(135deg,#7563b5,#514184);color:#fff;box-shadow:0 5px 14px #5141842b}
+.action.secondary,.header-action{background:#fffdfb;border-color:#e8e2e6;color:#514184}
+.mobile-cart-bar{background:rgba(255,253,251,.96);border-top-color:#e8e2e6}
+.login-screen{background:radial-gradient(ellipse at 18% 14%,#eadcf5 0,transparent 37%),radial-gradient(ellipse at 88% 82%,#f5ddd3 0,transparent 35%),#f7f3ef}
+.login-card{background:rgba(255,253,251,.96);border-color:#e8e2e6;box-shadow:0 24px 70px #35284d1c}
+.login-card .brand-mark{box-shadow:0 8px 20px #51418438}
+.login-help{color:#514184}
+.admin-screen{background:#fbf8f5;border-color:#e8e2e6;box-shadow:0 12px 35px #35284d10;color:var(--pos-ink)}
+.admin-top h2,.admin-panel-head h3{color:var(--pos-ink)}
+.admin-panel{background:#fffdfb;border-color:#e8e2e6}
+.admin-price-row:hover,.admin-log-row:hover{border-color:#c8bde8;box-shadow:0 3px 12px #51418412}
+.admin-btn{background:#6654a5}.admin-btn.reset{background:#f0ebfa;color:#514184}
+.toast{background:#282544;box-shadow:0 9px 28px #35284d40}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #da8069;outline-offset:2px}
+@media(max-width:800px){.item:hover{transform:none}.cart-panel{border-color:#e8e2e6}}
+</style>
 </head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Cashiers need owner approval. The verified owner can also sign in to manage the till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner or the verified owner account can open this cashier.</p></form></section>
