@@ -253,6 +253,67 @@ body.admin-open .notice,body.admin-open main,body.admin-open .mobile-cart-bar{di
 .admin-empty{padding:18px;color:#64736b;text-align:center}
 @media(max-width:650px){.admin-screen{margin:10px 9px 22px;padding:13px;border-radius:14px}.admin-top{align-items:flex-start}.admin-top h2{font-size:22px}.admin-panel-head{align-items:stretch;flex-direction:column}.admin-panel-head input{max-width:none;width:100%}.admin-price-row{align-items:flex-start;flex-direction:column}.admin-price-controls{width:100%}.admin-price-controls input{flex:1;width:80px}.admin-price-controls .admin-btn{padding:0 10px}.admin-log-row{align-items:flex-start}.admin-log-row .admin-btn{flex:0 0 auto}}
 </style>
+<style>
+/* Manzil visual refresh — clearer hierarchy, warmer brand palette, and polished cards */
+:root{--pos-green:#117a55;--pos-green-dark:#0c6042;--pos-soft:#e8f4ed;--pos-bg:#f2f5f3;--pos-line:#e0e8e2;--pos-ink:#172b22;--pos-muted:#718078}
+body.pos-shell{background:radial-gradient(ellipse at 8% 0%,#e8f2eb 0,transparent 34%),var(--pos-bg)}
+.pos-header{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid #dce7df;box-shadow:0 5px 24px #183b2910}
+.brand-mark{background:linear-gradient(145deg,#16875e,#0c6042);box-shadow:0 5px 13px #117a5530}
+.brand h1{font-weight:900;letter-spacing:.55px}
+.cash-only-badge{box-shadow:inset 0 0 0 1px #d5eadc}
+.notice{max-width:1416px}
+.pos-layout{gap:24px}
+.catalog-tools{margin-bottom:16px}
+.catalog-tools h2{font-size:28px;font-weight:850;letter-spacing:-1px}
+.eyebrow{color:#668074;letter-spacing:1.35px}
+.search-wrap input{border-radius:14px;box-shadow:0 2px 8px #183b2907}
+.tabs{padding-bottom:16px}
+.tabs button{border-radius:999px;box-shadow:0 1px 3px #183b2908}
+.tabs button.active{background:linear-gradient(135deg,#193d2e,#102d21);border-color:#193d2e;box-shadow:0 4px 12px #173c2b22}
+.grid{gap:14px}
+.item{border-radius:17px;padding:15px;min-height:145px;box-shadow:0 3px 12px #193b2909}
+.item:hover{border-color:#b7d4c2;box-shadow:0 8px 22px #193b2912;transform:translateY(-2px)}
+.item span{font-size:17px;color:#0f704b}
+.item button{background:#e9f4ed;color:#0d6747;border:1px solid #d9ecdf;border-radius:11px}
+.item button:hover{background:#dcefe3}
+.cart-panel{border-radius:20px;border-color:#dce7df;box-shadow:0 10px 34px #183b2910}
+.cart-head{padding-bottom:17px}
+.cart-head h2{font-size:19px;font-weight:850}
+.cash-area{background:linear-gradient(145deg,#f7faf8,#f0f6f2);border-color:#dce8df}
+.cash-input{border-radius:12px}
+.quick-cash button{border-radius:999px}
+.change-box{border:1px solid #e0e9e3;border-radius:14px}
+.change-box.ready{border-color:#c7e4d1}
+.action.proceed-button{border-radius:13px;background:linear-gradient(135deg,#16895e,#0d6b49);box-shadow:0 4px 0 #095638,0 8px 18px #117a5522}
+.action.proceed-button:not(:disabled):hover{filter:brightness(1.05)}
+.action.clear-order{border-radius:12px}
+.mobile-cart-bar{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top-color:#dce7df}
+.mobile-cart-bar button{border-radius:15px;background:linear-gradient(135deg,#16895e,#0d6b49);box-shadow:0 4px 12px #117a5528}
+.login-screen{background:radial-gradient(ellipse at 15% 10%,#d6eadc 0,transparent 40%),linear-gradient(145deg,#edf5ef,#f7f9f7 58%,#e5eee8)}
+.login-card{border-color:#dce8df;box-shadow:0 24px 70px #163c291a}
+.login-card .brand-mark{box-shadow:0 7px 18px #117a5533}
+.admin-screen{background:#f8fbf9;border-color:#dce8df;box-shadow:0 12px 35px #183b290d}
+.admin-top{padding-bottom:19px}
+.admin-top h2{font-weight:900;letter-spacing:-.6px}
+.admin-panel{background:#fff;border-color:#e1eae4;border-radius:16px}
+.admin-tabs button{border-radius:999px}
+.admin-tabs button.active{box-shadow:0 4px 12px #16865325}
+.admin-price-row,.admin-log-row{border-radius:13px;transition:border-color .15s,box-shadow .15s}
+.admin-price-row:hover,.admin-log-row:hover{border-color:#c7ddce;box-shadow:0 3px 12px #183b2909}
+.admin-btn{border-radius:10px}
+dialog{border:1px solid #e1e9e3}
+.toast{background:#173c2b;box-shadow:0 9px 28px #123b2850}
+@media(min-width:801px){.pos-layout{padding-top:4px}.cart-panel{top:94px}.item{min-height:150px}}
+@media(max-width:800px){
+ .pos-header{box-shadow:0 4px 18px #183b2910}
+ .catalog-tools h2{font-size:23px}
+ .grid{gap:10px}
+ .item{border-radius:15px;min-height:137px;padding:12px}
+ .cart-panel{border:1px solid #dce7df;box-shadow:0 -15px 45px #102c1d24}
+ .mobile-cart-bar{box-shadow:0 -4px 18px #183b290a}
+}
+@media(prefers-reduced-motion:reduce){.item:hover{transform:none}}
+</style>
 </head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Sign in with an account approved for The New Manzil till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner can open this cashier.</p></form></section>
