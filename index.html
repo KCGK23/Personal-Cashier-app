@@ -377,6 +377,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @media(min-width:801px){.pos-layout{gap:26px}.cart-panel{padding-left:20px;padding-right:20px}.cart-head{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}.grid{gap:15px}}
 @media(max-width:800px){.pos-header{background:linear-gradient(112deg,#30294f,#514184)}.catalog-tools{padding-top:13px}.catalog-tools h2{font-size:25px}.cart-panel{padding-left:15px;padding-right:15px}.cart-head{margin-left:-15px;margin-right:-15px;padding:15px}.pos-layout .item{padding:13px}.item span{margin-top:8px}.mobile-cart-bar button{background:linear-gradient(115deg,#dd8066,#c96352)}}
 </style>
+
+<style>
+/* Mobile portrait fix: keep the full live order counter in the normal page flow. */
+@media (min-width:560px) and (max-width:850px) and (orientation:portrait){
+ .pos-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+ .catalog,.cart-panel{width:100%;min-width:0;max-width:none}
+ .cart-panel{display:block!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;max-height:none!important;height:auto!important;overflow:visible!important}
+ .cart-panel .basket-list{max-height:none!important;height:auto!important;overflow:visible!important}
+ .cart-panel .actions{position:static!important;bottom:auto!important}
+ .close-cart,.mobile-cart-bar{display:none!important}
+}
+</style>
 </head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Cashiers need owner approval. The verified owner can also sign in to manage the till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner or the verified owner account can open this cashier.</p></form></section>
