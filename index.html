@@ -351,6 +351,32 @@ body.pos-shell{background:radial-gradient(ellipse at 86% 5%,#f6e6dc 0,transparen
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #da8069;outline-offset:2px}
 @media(max-width:800px){.item:hover{transform:none}.cart-panel{border-color:#e8e2e6}}
 </style>
+<style>
+/* Extra visual polish for the Manzil cashier */
+.pos-header{background:linear-gradient(112deg,#30294f 0%,#443967 72%,#574477 100%);border:0;color:#fff;box-shadow:0 8px 26px #30294f30}
+.pos-header .brand-mark{background:linear-gradient(145deg,#ffb18f,#e7785f);color:#342744;box-shadow:0 5px 16px #241b3b55}
+.pos-header .brand h1{color:#fff;font-size:16px;letter-spacing:1.1px}.pos-header .brand p{color:#d5cfe5}
+.pos-header .order-badge,.pos-header .header-action{background:#ffffff14;border-color:#ffffff30;color:#f5efff}
+.pos-header .header-action.sign-out{color:#ffe0d7}.pos-header .cashier-email{color:#e7e0f0}
+.pos-header .cash-only-badge{background:#ffffff14;border-color:#ffffff30;color:#fff2ed}.pos-header .status-dot{background:#ffad8b;box-shadow:0 0 0 4px #ffad8b24}
+.catalog-tools{padding:16px 0 13px;border-bottom:1px solid #e8e2e6;margin-bottom:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#a25a49;letter-spacing:1.5px}.eyebrow:before{content:"";width:18px;height:2px;border-radius:2px;background:#df8268}
+.catalog-tools h2{font-size:31px;font-weight:850;letter-spacing:-1.1px}
+.tabs{padding-top:7px;padding-bottom:17px}.tabs button{border-radius:999px;background:#fffdfb;box-shadow:0 2px 8px #35284d08}.tabs button.active{background:#514184;box-shadow:0 5px 14px #51418430}
+.item{position:relative;overflow:hidden;border-radius:18px;padding:16px;box-shadow:0 7px 22px #35284d0b}.item:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7563b5,#e58b70);opacity:.72}
+.item strong{font-size:15px;letter-spacing:-.15px}.item span{align-self:flex-start;margin:10px 0 12px;padding:5px 9px;border-radius:999px;background:#fbede7;color:#98513f;font-size:14px}
+.item button{background:linear-gradient(135deg,#7563b5,#514184);color:#fff;box-shadow:0 4px 11px #51418420}
+.cart-panel{padding:0 18px 18px;overflow:hidden}.cart-head{margin:0 -18px 8px;padding:18px;background:linear-gradient(112deg,#30294f,#514184);border:0;color:#fff}
+.cart-head h2{color:#fff;font-size:19px}.order-number{display:inline-block;margin-top:5px;padding:4px 8px;border:1px solid #ffffff33;border-radius:999px;color:#e3dbee;background:#ffffff10}
+.cart-head .close-cart{background:#ffffff16;color:#fff;border:1px solid #ffffff35}.basket-list{padding:0 2px}
+.total{margin-top:8px;padding-top:15px}.total span:last-child{color:#514184;font-size:24px}
+.cash-area{border-radius:16px;padding:14px}.action.primary,.mobile-cart-bar button{background:linear-gradient(115deg,#dd8066,#c96352);box-shadow:0 6px 16px #c9635233}
+.action.primary:disabled{background:#d9d4de;box-shadow:none;color:#817b8b}
+.admin-top{border-bottom-color:#e8e2e6}.admin-tabs button.active{background:#514184;border-color:#514184;box-shadow:0 4px 12px #51418425}.admin-btn{background:linear-gradient(115deg,#7563b5,#514184)}
+.login-card{position:relative;overflow:hidden}.login-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#7563b5 0 55%,#e58b70 55%)}.login-card h2{letter-spacing:-.6px}
+@media(min-width:801px){.pos-layout{gap:26px}.cart-panel{padding-left:20px;padding-right:20px}.cart-head{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}.grid{gap:15px}}
+@media(max-width:800px){.pos-header{background:linear-gradient(112deg,#30294f,#514184)}.catalog-tools{padding-top:13px}.catalog-tools h2{font-size:25px}.cart-panel{padding-left:15px;padding-right:15px}.cart-head{margin-left:-15px;margin-right:-15px;padding:15px}.pos-layout .item{padding:13px}.item span{margin-top:8px}.mobile-cart-bar button{background:linear-gradient(115deg,#dd8066,#c96352)}}
+</style>
 </head>
 <body class="pos-shell">
 <section class="login-screen" id="loginScreen"><form class="login-card" id="loginForm"><span class="brand-mark" aria-hidden="true">M</span><h2>Cashier sign in</h2><p>Cashiers need owner approval. The verified owner can also sign in to manage the till.</p><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button class="action" id="loginButton" type="submit">Sign in</button><button class="login-help" id="forgotPassword" type="button">Forgot password?</button><div class="login-message" id="loginMessage" aria-live="polite"></div><p class="login-note" id="setupNote">Only accounts approved by the owner or the verified owner account can open this cashier.</p></form></section>
